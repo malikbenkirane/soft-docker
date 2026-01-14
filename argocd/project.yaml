@@ -1,0 +1,13 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: soft-serve
+  namespace: argocd
+spec:
+  description: Soft Serve
+  destinations:
+    - namespace: soft-serve
+      server: https://kubernetes.default.svc
+      name: in-cluster
+  sourceRepos:
+    - https://github.com/malikbenkirane/soft-docker.git

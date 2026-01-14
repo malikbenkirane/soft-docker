@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: soft-serve
+  labels:
+    app: soft-serve
+spec:
+  serviceName: soft-serve
+  replicas: 1
+  selector:
+    matchLabels:
+      name: soft-serve
+  template:
+    metadata:
+      labels:
+        deployment: dev
+        name: soft-serve
+    spec:
+      initContainers:
+        - name: init-soft-serve
+          image: busybox:latest
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              mkdir -p /soft/serve &&
+              cp /soft/config.yaml /soft/serve
+          volumeMounts:
+            - name: soft-serve-data
+              mountPath: /soft/serve
+      containers:
+        - name: soft-serve
+          imagePullPolicy: Always
+          command: ["/usr/local/bin/soft", "serve"]
+          ports:
+            - containerPort: 23231
+            - containerPort: 23232
+            - containerPort: 23233
+            - containerPort: 9418
+          env:
+            - name: SOFT_SERVE_INITIAL_ADMIN_KEYS
+              valueFrom:
+                configMapKeyRef:
+                  name: soft-serve-admin-public-key
+                  key: public_key
+          volumeMounts:
+            - name: soft-serve-data
+              mountPath: /soft/serve
+      volumes:
+        - name: soft-serve-data
+          emptyDir: {}

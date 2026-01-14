@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: soft-serve-app
+  namespace: argocd
+spec:
+  project: soft-serve
+  source:
+    repoURL: https://github.com/malikbenkirane/soft-docker.git
+    targetRevision: chore/argocd
+    path: kustomize/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: soft-serve

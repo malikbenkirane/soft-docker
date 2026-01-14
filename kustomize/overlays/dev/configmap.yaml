@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: soft-serve-admin-public-key
+data:
+  public_key: |
+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMWH+p7XWNacYphNmdTO9k95/tqkGhyXfQs1Q7hzX6rh malikbenkirane@Maliks-MacBook-Pro.local
